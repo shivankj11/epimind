@@ -1,0 +1,43 @@
+# team of engineers / devs / designers to work together and build products
+
+# each agent response -> structured output tuple[publish | task, text]
+
+# A) some sort of q of tasks
+#   how to assign each task
+#   who will generate initial subtasks and how to decide who to handoff to
+# communication between agents / task handoff
+# review? mechanism
+
+# e.g. weekly active user dashboard
+# assign an engineer to generate initial subtasks for frontend / backend / ...?
+# 1) get the data from a database
+# 2) pass the data to frontend
+# 3) have a dashboard display that data in a pretty way
+
+" A "
+# user task = [task, prompt]
+# each agent can read the prompt and suggest a first list of subtasks
+# make a weekly active user dashboard
+# PRD
+# refinement for subtasks
+# requires communication - each agent can propose its subtask. Iteratively each agents refines its own subtask. Maybe give it 3 rounds
+# when subtasks are defined:
+# agents can take subtasks that they think they're qualified for
+
+" B "
+# iteratively completing all subtasks and publish it somewhere all agents can read the piece -> [label describing text, text]
+
+" C "
+# maybe a new prompt to connect the pieces together (back to A)
+
+---------------------------------------------------------------------
+1. llm api
+2. list of prompts / function to instantiate agent from each prompt
+    each agent will return structured output -- [publish | task, text]
+3. shared task queue, shared result board
+
+Actual system will start with [user task] in q, result board empty
+loop until task q is empty
+for each loop,
+    do A
+    do B
